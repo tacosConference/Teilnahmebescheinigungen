@@ -2,6 +2,8 @@ import json
 import sys
 from pathlib import Path
 from typing import Any
+import multiprocessing
+from itertools import zip_longest
 
 from teilnahmebescheinigungen.Certification import Certification
 
@@ -18,6 +20,12 @@ def main() -> None:
     generation_requests = json.loads(sys.stdin.read())
     out_dir = Path(sys.argv[1])
     out_dir.mkdir(exist_ok=True)
+
+    with multiprocessing.Pool() as pool:
+        pool.starmap(
+            generate_certification_pdf,
+            zip_longest(generation_requests, (), fillvalue=out_dir),
+        )
 
     for request in generation_requests:
         generate_certification_pdf(request, out_dir)
