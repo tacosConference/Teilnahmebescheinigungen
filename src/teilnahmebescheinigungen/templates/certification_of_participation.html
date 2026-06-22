@@ -1,0 +1,251 @@
+<!doctype html>
+<html>
+  <head>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap"
+    />
+    <style>
+      @page {
+        size: A4;
+        margin: 0;
+      }
+
+      @media print {
+        html,
+        body {
+          margin: 0;
+          padding: 0;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+        }
+      }
+
+      .hline {
+        border-top: 1px solid black;
+        margin: 0px 0;
+      }
+
+      .page {
+        display: flex;
+        flex-direction: column;
+        width: 210mm;
+        min-height: 297mm;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: "IBM Plex Sans";
+      }
+
+      p {
+        line-height: 1.7;
+        font-size: large;
+      }
+
+      a {
+        color: black;
+        text-decoration: none;
+      }
+
+      .header-box {
+        flex: 0 0 auto;
+        position: relative;
+        background-color: #ffffff;
+        padding: 10px 0px 10px 40px; /* extra space on right for logo */
+        border-radius: 0px;
+        text-align: left;
+      }
+
+      .logo {
+        position: absolute;
+        top: 50%;
+        right: 40px;
+        transform: translateY(-50%);
+        height: 140px;
+        width: auto;
+      }
+
+      .box_2 {
+        position: relative;
+        padding: 80px 10px;
+        border-radius: 0px;
+        text-align: center;
+        background-color: #e3e8ff;
+      }
+
+      .box_2_inner {
+        transform: translateY(55%);
+        text-align: center;
+      }
+
+      .spacer {
+        flex: 1;
+        background-color: #e3e8ff;
+      }
+
+      .box_contribution {
+        position: relative;
+        background-color: #f2f4ff;
+        padding: 20px 40px 45px 40px;
+        border-radius: 0px;
+        text-align: center;
+        flex: 0 0 auto;
+      }
+
+      .box_chefs {
+        position: relative; /* #f7f8ff  #ebefff;  #e3e8ff;*/
+        background-color: #ffffff;
+        padding: 30px 20px;
+        border-radius: 0px;
+        text-align: center;
+        margin-top: auto;
+      }
+
+      .title_text {
+        text-align: center;
+        font-size: 2em;
+        font-weight: 700; /* bold */
+        text-transform: uppercase;
+      }
+
+      .role {
+        text-align: center;
+        font-size: 1em;
+        font-style: bold;
+        padding-left: 20px;
+      }
+
+      .signature-block {
+        display: grid;
+        grid-template-columns: 0.9fr 2.1fr;
+        align-items: center;
+        column-gap: 50px;
+      }
+
+      .signatures {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        gap: 75px;
+      }
+
+      .signature {
+        width: 160px;
+        flex-shrink: 0;
+      }
+
+      .signature img {
+        height: 70px;
+        width: auto;
+      }
+
+      .line {
+        border-top: 1px solid black;
+        margin-top: 5px;
+      }
+
+      .name {
+        margin-top: 8px;
+        text-align: left;
+        margin-left: 10px;
+      }
+    </style>
+    {# For more details on PDF metadata, see -
+    https://pypdf.readthedocs.io/en/stable/user/metadata.html#writing-metadata -
+    https://web.archive.org/web/20211126185945/https://www.adobe.com/content/dam/acom/en/devnet/pdf/pdfs/pdf_reference_archives/PDFReference.pdf
+    -
+    https://tex.stackexchange.com/questions/590864/pdfcreator-vs-pdfproducer-pdf-metadata-in-hyperref-hypersetup
+    - https://allyant.com/blog/the-relevance-of-metadata-in-accessible-pdfs/ -
+    https://doc.courtbouillon.org/weasyprint/stable/common_use_cases.html#define-pdf-metadata
+    #}
+    <meta
+      name="author"
+      content="TaCoS Organizing Team at Universität Heidelberg"
+    />
+    {# Then, there's also the PDF metadata field '/Producer', which is the
+    application that produced the actual PDF. We don't set it, because
+    WeasyPrint does that for us. #}
+    <meta
+      name="description"
+      content="Certification of Participation at 35th TaCoS 2026 for {{ certification.full_name }}"
+    />
+  </head>
+
+  <body>
+    <div class="page">
+      <div class="header-box">
+        <img
+          src="./tacos_purple_min.svg"
+          alt="Logo"
+          class="logo"
+        />
+        <h3>35. TaCoS 2026</h3>
+        <p>
+          Universität Heidelberg<br />
+          <a href="mailto:tacos@cl.uni-heidelberg.de">tacos@cl.uni-heidelberg.de</a><br />
+          <a href="https://linguistik.computer/2026">linguistik.computer/2026</a><br />
+        </p>
+      </div>
+
+      <div class="box_2">
+        <div class="box_2_inner">
+          <p class="title_text">Certificate Of Participation</p>
+
+          <p>
+            We hereby certify that <b>{{ certification.full_name }}</b> attended
+            the <br />
+            <b>35. <i>Tagung der Computerlinguistik-Studierenden</i></b
+            ><br />
+            at Universität Heidelberg from May 21st to 23rd, 2026.
+          </p>
+        </div>
+      </div>
+
+      <div class="spacer"></div>
+
+      {% if certification.contribution_type %}
+      <div class="box_contribution">
+        <h2>Contribution</h2>
+
+        <p>
+          <b>{{ certification.full_name }}</b> contributed the {{ certification.contribution_type }}
+        </p>
+        <p><i>“{{ certification.contribution_title }}”</i></p>
+      </div>
+      {% endif %}
+
+      <div class="box_chefs">
+        <div class="signature-block">
+          <div class="role">
+            <b>Conference Chairs</b><br/>
+            June 22nd, 2026
+          </div>
+
+          <div class="signatures">
+            <div class="signature">
+              <img
+                src="signatures/höpfl.png"
+                style="transform: translateY(17px) scale(0.9)"
+              />
+              <div class="line"></div>
+              <div class="name">Valentin Höpfl</div>
+            </div>
+
+            <div class="signature">
+              <img
+                src="signatures/henning.png"
+                style="transform: translateY(25px)"
+              />
+              <div class="line"></div>
+              <div class="name">Aaron Henning</div>
+            </div>
+          </div>
+        </div>
+        <div style="height: 10px"></div>
+      </div>
+    </div>
+  </body>
+</html>
