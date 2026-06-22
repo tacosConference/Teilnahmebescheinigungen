@@ -81,10 +81,8 @@ class Certification:
 
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> Self:
-        contribution = d.get("contribution") or {}
-
         return cls(
             full_name=d["fullName"],
-            contribution_title=contribution.get("title"),
-            contribution_type=contribution.get("type"),
+            contribution_title=d.get("contributionTitle"),
+            contribution_type=d.get("contributionType"),
         )

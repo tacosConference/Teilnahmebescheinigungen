@@ -1,4 +1,4 @@
-import json
+from csv import DictReader
 import sys
 from pathlib import Path
 from typing import Any
@@ -17,7 +17,7 @@ def generate_certification_pdf(request: dict[str, Any], out_dir: Path) -> None:
 
 
 def main() -> None:
-    generation_requests = json.loads(sys.stdin.read())
+    generation_requests = DictReader(sys.stdin)
     out_dir = Path(sys.argv[1])
     out_dir.mkdir(exist_ok=True)
 
