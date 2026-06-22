@@ -74,10 +74,9 @@ class Certification:
     def to_dict(self) -> dict[str, Any]:
         return {
             "fullName": self.full_name,
-            "contribution": None if not self.contribution_title else {
-                "title": self.contribution_title,
-                "type": self.contribution_type
-            }
+            "contribution": None
+            if not self.contribution_title
+            else {"title": self.contribution_title, "type": self.contribution_type},
         }
 
     @classmethod

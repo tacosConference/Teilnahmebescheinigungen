@@ -9,7 +9,9 @@ _env = Environment(
     loader=PackageLoader("teilnahmebescheinigungen"), autoescape=select_autoescape()
 )
 
-templates_dir = Path(__file__).parent.parent / "templates"  # TODO Do we need this path and is it correct?
+templates_dir = (
+    Path(__file__).parent.parent / "templates"
+)  # TODO Do we need this path and is it correct?
 
 
 def get_template(template_name: str) -> Template:
