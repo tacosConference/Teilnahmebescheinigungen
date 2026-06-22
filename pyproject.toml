@@ -1,0 +1,18 @@
+[project]
+name = "teilnahmebescheinigungen"
+version = "0.1.0"
+description = "Generate certifications of participation in PDF format using WeasyPrint"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "jinja2>=3.1.6",
+    "pypdf>=6.13.3",
+    "weasyprint>=68.0",
+]
+
+[project.scripts]
+generate = "teilnahmebescheinigungen.__main__:main"
+
+[build-system]
+requires = ["uv_build>=0.11.23,<0.12"]
+build-backend = "uv_build"
