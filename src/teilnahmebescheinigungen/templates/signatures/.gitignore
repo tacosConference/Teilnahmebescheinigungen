@@ -1,0 +1,4 @@
+# We keep this .gitignore file checked-in, so people cloning this repo will know that there is a "signatures" dir.
+# Obviously, we don't put the signature PNGs in a public GitHub.
+*
+!.gitignore
