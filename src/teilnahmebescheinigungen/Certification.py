@@ -2,7 +2,7 @@ import json
 from dataclasses import dataclass
 from functools import cached_property
 from io import BytesIO
-from typing import Any, Self
+from typing import Any, Self, Literal
 
 from pypdf import PdfWriter
 from weasyprint import HTML, Document
@@ -18,6 +18,8 @@ class Certification:
     """A certification of participation."""
 
     full_name: str
+    contribution_title: str | None
+    contribution_type: Literal["talk", "lightning talk", "workshop"] | None
 
     @property
     def file_name_stem(self) -> str:
@@ -72,10 +74,18 @@ class Certification:
     def to_dict(self) -> dict[str, Any]:
         return {
             "fullName": self.full_name,
+            "contribution": None if not self.contribution_title else {
+                "title": self.contribution_title,
+                "type": self.contribution_type
+            }
         }
 
     @classmethod
     def from_dict(cls, d: dict[str, Any]) -> Self:
+        contribution = d.get("contribution") or {}
+
         return cls(
             full_name=d["fullName"],
+            contribution_title=contribution.get("title"),
+            contribution_type=contribution.get("type"),
         )
